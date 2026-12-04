@@ -1,6 +1,298 @@
 # CHANGELOG
 
-## [Unreleased](https://github.com/bridgecrewio/checkov/compare/3.2.508...HEAD)
+## [Unreleased](https://github.com/bridgecrewio/checkov/compare/3.4.5...HEAD)
+
+## [3.4.5](https://github.com/bridgecrewio/checkov/compare/3.4.4...3.4.5) - 2026-11-12
+
+### Bug Fix
+
+- **general:** harden request error logging - [#7795](https://github.com/bridgecrewio/checkov/pull/7795)
+
+## [3.4.4](https://github.com/bridgecrewio/checkov/compare/3.4.3...3.4.4) - 2026-11-11
+
+### Bug Fix
+
+- **bicep:** resolve references within the declaring file - [#7794](https://github.com/bridgecrewio/checkov/pull/7794)
+
+## [3.4.3](https://github.com/bridgecrewio/checkov/compare/3.4.2...3.4.3) - 2026-11-02
+
+### Bug Fix
+
+- **terraform:** build userinfo test URLs dynamically - [#7776](https://github.com/bridgecrewio/checkov/pull/7776)
+
+## [3.4.2](https://github.com/bridgecrewio/checkov/compare/3.4.0...3.4.2) - 2026-11-02
+
+### Bug Fix
+
+- **general:** harden network and credential handling defaults - [#7701](https://github.com/bridgecrewio/checkov/pull/7701)
+- **terraform:** add optional allowlist for external module download sources - [#7758](https://github.com/bridgecrewio/checkov/pull/7758)
+
+## [3.4.0](https://github.com/bridgecrewio/checkov/compare/3.3.30...3.4.0) - 2026-10-28
+
+- no noteworthy changes
+
+## [3.3.30](https://github.com/bridgecrewio/checkov/compare/3.3.29...3.3.30) - 2026-10-20
+
+### Bug Fix
+
+- **secrets:** load platform-provided detectors in spawn-mode secrets … - [#7757](https://github.com/bridgecrewio/checkov/pull/7757)
+
+## [3.3.29](https://github.com/bridgecrewio/checkov/compare/3.3.28...3.3.29) - 2026-10-13
+
+### Bug Fix
+
+- **terraform:** extend MySQL public access check to cover flexible server resources - [#7737](https://github.com/bridgecrewio/checkov/pull/7737)
+
+## [3.3.28](https://github.com/bridgecrewio/checkov/compare/3.3.27...3.3.28) - 2026-10-12
+
+### Bug Fix
+
+- **terraform:** resolve graph edges for count/for_each indexed resource references - [#7736](https://github.com/bridgecrewio/checkov/pull/7736)
+
+## [3.3.27](https://github.com/bridgecrewio/checkov/compare/3.3.26...3.3.27) - 2026-10-11
+
+### Bug Fix
+
+- **secrets:** detect paired AWS secret in bare CSV/delimited format - [#7734](https://github.com/bridgecrewio/checkov/pull/7734)
+
+## [3.3.26](https://github.com/bridgecrewio/checkov/compare/3.3.25...3.3.26) - 2026-10-07
+
+### Bug Fix
+
+- **terraform_plan:** resolve for_each module calls in plan parser - [#7723](https://github.com/bridgecrewio/checkov/pull/7723)
+
+## [3.3.25](https://github.com/bridgecrewio/checkov/compare/3.3.23...3.3.25) - 2026-10-06
+
+### Bug Fix
+
+- **helm:** source folder should be within the directory - [#7722](https://github.com/bridgecrewio/checkov/pull/7722)
+- **kustomize:** fix file path logic - [#7720](https://github.com/bridgecrewio/checkov/pull/7720)
+- **terraform:** avoid tmp_path in git loader tests - [#7726](https://github.com/bridgecrewio/checkov/pull/7726)
+- **terraform:** external module ref keeps inside directory - [#7721](https://github.com/bridgecrewio/checkov/pull/7721)
+
+## [3.3.23](https://github.com/bridgecrewio/checkov/compare/3.3.21...3.3.23) - 2026-10-05
+
+### Bug Fix
+
+- **sca:** apply --skip-path regex and hidden-dir filtering to sca_package - [#7712](https://github.com/bridgecrewio/checkov/pull/7712)
+
+## [3.3.21](https://github.com/bridgecrewio/checkov/compare/3.3.20...3.3.21) - 2026-09-30
+
+### Bug Fix
+
+- **terraform_json:** handle HCL JSON array and single-dict block formats in parser - [#7707](https://github.com/bridgecrewio/checkov/pull/7707)
+
+## [3.3.20](https://github.com/bridgecrewio/checkov/compare/3.3.19...3.3.20) - 2026-09-27
+
+### Bug Fix
+
+- **terraform_plan:** skip resources being removed from state ('forget' action) - [#7676](https://github.com/bridgecrewio/checkov/pull/7676)
+
+## [3.3.19](https://github.com/bridgecrewio/checkov/compare/3.3.17...3.3.19) - 2026-09-17
+
+### Feature
+
+- **terraform:** add CKV_AWS_394 for unconstrained aws_availability_zones data source - [#7658](https://github.com/bridgecrewio/checkov/pull/7658)
+
+## [3.3.17](https://github.com/bridgecrewio/checkov/compare/3.3.16...3.3.17) - 2026-09-10
+
+### Bug Fix
+
+- **general:** honour scope.provider for platform-downloaded custom po… - [#7677](https://github.com/bridgecrewio/checkov/pull/7677)
+
+## [3.3.16](https://github.com/bridgecrewio/checkov/compare/3.3.15...3.3.16) - 2026-08-30
+
+### Bug Fix
+
+- **terraform:** Added current Azure Terraform resources and taggable resources as of hashicorp/azurerm provider version 4.81 - [#7652](https://github.com/bridgecrewio/checkov/pull/7652)
+
+## [3.3.15](https://github.com/bridgecrewio/checkov/compare/3.3.13...3.3.15) - 2026-08-27
+
+### Bug Fix
+
+- **sca:** match CVE suppressions case-insensitively - [#7659](https://github.com/bridgecrewio/checkov/pull/7659)
+- **sca:** match CvesAccounts suppressions on unprefixed account ids - [#7660](https://github.com/bridgecrewio/checkov/pull/7660)
+
+## [3.3.13](https://github.com/bridgecrewio/checkov/compare/3.3.12...3.3.13) - 2026-08-20
+
+### Bug Fix
+
+- **kubernetes:** Fix K8S suppressions annotations - [#7651](https://github.com/bridgecrewio/checkov/pull/7651)
+
+## [3.3.12](https://github.com/bridgecrewio/checkov/compare/3.3.9...3.3.12) - 2026-08-19
+
+### Bug Fix
+
+- **sca:** correct Windows path handling in image referencer - [#7650](https://github.com/bridgecrewio/checkov/pull/7650)
+
+## [3.3.9](https://github.com/bridgecrewio/checkov/compare/3.3.8...3.3.9) - 2026-08-02
+
+### Bug Fix
+
+- **terraform:** handle null container_properties in aws_batch_job_def… - [#7636](https://github.com/bridgecrewio/checkov/pull/7636)
+
+## [3.3.8](https://github.com/bridgecrewio/checkov/compare/3.3.7...3.3.8) - 2026-07-09
+
+### Bug Fix
+
+- **kubernetes:** CKV_K8S_40 should pass when hostUsers is false - [#7580](https://github.com/bridgecrewio/checkov/pull/7580)
+
+## [3.3.7](https://github.com/bridgecrewio/checkov/compare/3.3.6...3.3.7) - 2026-07-07
+
+### Feature
+
+- **general:** fix github only output for sca - [#7598](https://github.com/bridgecrewio/checkov/pull/7598)
+
+## [3.3.6](https://github.com/bridgecrewio/checkov/compare/3.3.5...3.3.6) - 2026-06-30
+
+### Bug Fix
+
+- **terraform:** prevent crash in S3AllowsAnyPrincipal with unparsed v… - [#7581](https://github.com/bridgecrewio/checkov/pull/7581)
+
+## [3.3.5](https://github.com/bridgecrewio/checkov/compare/3.3.2...3.3.5) - 2026-06-29
+
+### Feature
+
+- **general:** fix danger node version - [#7589](https://github.com/bridgecrewio/checkov/pull/7589)
+
+### Bug Fix
+
+- **general:** retry kustomize/helm install to survive transient GitHub failures - [#7591](https://github.com/bridgecrewio/checkov/pull/7591)
+- **terraform:** CKV_AZURE_190 override singular get_expected_value - [#7592](https://github.com/bridgecrewio/checkov/pull/7592)
+
+## [3.3.2](https://github.com/bridgecrewio/checkov/compare/3.3.1...3.3.2) - 2026-06-23
+
+### Bug Fix
+
+- **terraform_plan:** handle computed log_bucket in CKV_GCP_62 and CKV_GCP_63 - [#7582](https://github.com/bridgecrewio/checkov/pull/7582)
+- **terraform:** pass CKV_GCP_123 when remove_default_node_pool is true - [#7575](https://github.com/bridgecrewio/checkov/pull/7575)
+
+## [3.3.1](https://github.com/bridgecrewio/checkov/compare/3.3.0...3.3.1) - 2026-06-11
+
+### Feature
+
+- **serverless:** disable vars opt out - [#7574](https://github.com/bridgecrewio/checkov/pull/7574)
+
+## [3.3.0](https://github.com/bridgecrewio/checkov/compare/3.2.534...3.3.0) - 2026-06-10
+
+- no noteworthy changes
+
+## [3.2.534](https://github.com/bridgecrewio/checkov/compare/3.2.533...3.2.534) - 2026-06-09
+
+### Feature
+
+- **general:** fix regex to include hyphen - [#7566](https://github.com/bridgecrewio/checkov/pull/7566)
+
+## [3.2.533](https://github.com/bridgecrewio/checkov/compare/3.2.532...3.2.533) - 2026-06-04
+
+### Bug Fix
+
+- **general:** increase domain allow list as it blocks prisma release - [#7567](https://github.com/bridgecrewio/checkov/pull/7567)
+- **sca:** Kustomize and Helm improvements - [#7568](https://github.com/bridgecrewio/checkov/pull/7568)
+- **terraform:** pin security-group module to 5.3.1 in linked-module test - [#7570](https://github.com/bridgecrewio/checkov/pull/7570)
+
+## [3.2.532](https://github.com/bridgecrewio/checkov/compare/3.2.531...3.2.532) - 2026-06-02
+
+### Feature
+
+- **general:** verify ECDSA-P256 signatures on external custom checks before loading - [#7556](https://github.com/bridgecrewio/checkov/pull/7556)
+
+## [3.2.531](https://github.com/bridgecrewio/checkov/compare/3.2.530...3.2.531) - 2026-06-01
+
+### Feature
+
+- **terraform:** add CKV_AWS_393 for GitHub OIDC trust on aws_iam_role - [#7561](https://github.com/bridgecrewio/checkov/pull/7561)
+
+## [3.2.530](https://github.com/bridgecrewio/checkov/compare/3.2.529...3.2.530) - 2026-05-28
+
+### Bug Fix
+
+- **serverless:** disable env/file variable resolution by default - [#7554](https://github.com/bridgecrewio/checkov/pull/7554)
+
+## [3.2.529](https://github.com/bridgecrewio/checkov/compare/3.2.528...3.2.529) - 2026-05-14
+
+### Bug Fix
+
+- **terraform:** include 90-day boundary in rotation check CKV_AWS_304 - [#7544](https://github.com/bridgecrewio/checkov/pull/7544)
+
+## [3.2.528](https://github.com/bridgecrewio/checkov/compare/3.2.527...3.2.528) - 2026-05-10
+
+### Bug Fix
+
+- **secrets:** report all multiline regex matches per file, not just first occurrence - FIX - [#7540](https://github.com/bridgecrewio/checkov/pull/7540)
+
+## [3.2.527](https://github.com/bridgecrewio/checkov/compare/3.2.526...3.2.527) - 2026-05-07
+
+### Feature
+
+- **secrets:** Revert "fix(secrets): report all multiline regex matches per file, not just first occurrence" - [#7537](https://github.com/bridgecrewio/checkov/pull/7537)
+
+## [3.2.526](https://github.com/bridgecrewio/checkov/compare/3.2.525...3.2.526) - 2026-04-30
+
+### Bug Fix
+
+- **helm:** Accept helm version greater than v3 - [#7399](https://github.com/bridgecrewio/checkov/pull/7399)
+
+## [3.2.525](https://github.com/bridgecrewio/checkov/compare/3.2.524...3.2.525) - 2026-04-26
+
+### Bug Fix
+
+- **terraform:** fix wrong windows path - [#7529](https://github.com/bridgecrewio/checkov/pull/7529)
+
+## [3.2.524](https://github.com/bridgecrewio/checkov/compare/3.2.522...3.2.524) - 2026-04-20
+
+### Bug Fix
+
+- **general:** Revert Switch Terraform regex eval to RE2 for better performance - [#7520](https://github.com/bridgecrewio/checkov/pull/7520)
+- **sca:** Align ImageScanner.run_image_scan with execute_scan - [#7518](https://github.com/bridgecrewio/checkov/pull/7518)
+
+## [3.2.522](https://github.com/bridgecrewio/checkov/compare/3.2.521...3.2.522) - 2026-04-19
+
+### Bug Fix
+
+- **general:** Strip unnecessary control bytes from CLI code block - [#7515](https://github.com/bridgecrewio/checkov/pull/7515)
+- **general:** Switch Terraform regex eval to RE2 for better performance - [#7516](https://github.com/bridgecrewio/checkov/pull/7516)
+
+## [3.2.521](https://github.com/bridgecrewio/checkov/compare/3.2.519...3.2.521) - 2026-04-14
+
+### Bug Fix
+
+- **general:** make version cache init lazy - [#7509](https://github.com/bridgecrewio/checkov/pull/7509)
+- **secrets:** report all multiline regex matches per file, not just first occurrence - [#7483](https://github.com/bridgecrewio/checkov/pull/7483)
+
+## [3.2.519](https://github.com/bridgecrewio/checkov/compare/3.2.517...3.2.519) - 2026-04-12
+
+### Bug Fix
+
+- **terraform:** add aws:VpceAccount to recognized condition keys in check CKV_AWS_70 - [#7514](https://github.com/bridgecrewio/checkov/pull/7514)
+- **terraform:** Fix crash in GoogleKMSKeyIsPublic in membership check for unhashable types - [#7440](https://github.com/bridgecrewio/checkov/pull/7440)
+
+## [3.2.517](https://github.com/bridgecrewio/checkov/compare/3.2.513...3.2.517) - 2026-04-06
+
+### Bug Fix
+
+- **general:** add domain allowlist validation for Prisma Cloud and Bridgecrew API URLs - [#7496](https://github.com/bridgecrewio/checkov/pull/7496)
+- **terraform:** Harden tar and zip extraction - [#7497](https://github.com/bridgecrewio/checkov/pull/7497)
+
+## [3.2.513](https://github.com/bridgecrewio/checkov/compare/3.2.511...3.2.513) - 2026-03-27
+
+### Bug Fix
+
+- **general:** Log update - [#7482](https://github.com/bridgecrewio/checkov/pull/7482)
+
+## [3.2.511](https://github.com/bridgecrewio/checkov/compare/3.2.510...3.2.511) - 2026-03-26
+
+### Bug Fix
+
+- **general:** Prevent run failure invalid policy - [#7476](https://github.com/bridgecrewio/checkov/pull/7476)
+
+## [3.2.510](https://github.com/bridgecrewio/checkov/compare/3.2.508...3.2.510) - 2026-03-18
+
+### Bug Fix
+
+- **terraform:** support modern TLS security policies in CKV_AWS_206 - [#7466](https://github.com/bridgecrewio/checkov/pull/7466)
+- **terraform:** update CKV_AWS_339 supported EKS Kubernetes versions - [#7465](https://github.com/bridgecrewio/checkov/pull/7465)
+- **terraform:** update CKV_GCP_79 latest Postgres version from 17 to 18 - [#7464](https://github.com/bridgecrewio/checkov/pull/7464)
 
 ## [3.2.508](https://github.com/bridgecrewio/checkov/compare/3.2.507...3.2.508) - 2026-03-08
 

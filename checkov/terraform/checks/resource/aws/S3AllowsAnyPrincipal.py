@@ -44,6 +44,7 @@ def check_conditions(statement) -> bool:
                 # 'aws:PrincipalServiceName', 'aws:PrincipalServiceNamesList', 'aws:PrincipalType', 'aws:userid',
                 # 'aws:username'
                 if any(source in condition[condition_type] for source in ['aws:sourceVpce', 'aws:SourceVpc',
+                                                                          'aws:VpceAccount',
                                                                           'aws:PrincipalOrgPaths', 'aws:userid',
                                                                           'aws:PrincipalArn',
                                                                           'aws:PrincipalAccount',
@@ -86,6 +87,8 @@ class S3AllowsAnyPrincipal(BaseResourceCheck):
             if all('Effect' not in statement for statement in statements):
                 return CheckResult.UNKNOWN
             for statement in statements:
+                if not isinstance(statement, dict):
+                    continue
                 if 'Effect' not in statement or statement['Effect'] == 'Deny' or 'Principal' not in statement:
                     continue
                 principal = statement['Principal']

@@ -485,6 +485,27 @@ resource "aws_s3_bucket" "pass_w_condition6" {
 POLICY
 }
 
+resource "aws_s3_bucket_policy" "vpce_account_condition" {
+  bucket = "example"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "AllowVpceAccount"
+        Effect    = "Allow"
+        Principal = "*"
+        Action    = "s3:GetObject"
+        Resource  = "arn:aws:s3:::example/*"
+        Condition = {
+          StringEquals = {
+            "aws:VpceAccount" = "123456789012"
+          }
+        }
+      }
+    ]
+  })
+}
+
 # Handle error
 resource "aws_s3_bucket_policy" "logs" {
   bucket = aws_s3_bucket.logs.id
@@ -494,6 +515,30 @@ resource "aws_s3_bucket_policy" "logs" {
       jsondecode(data.aws_iam_policy_document.logs-cloudtrail-policy-acl-check.json).Statement,
       jsondecode(data.aws_iam_policy_document.s3-logs-cloudtrail-policy-write.json).Statement,
       jsondecode(data.aws_iam_policy_document.s3-logs-vpc-flow-logs-policy.json).Statement,
+    )
+  })
+}
+# Test for Issue 7571: Unparsed variables in concat should not crash the parser
+variable "additional_policy_statements" {
+  default = []
+}
+
+resource "aws_s3_bucket_policy" "mixed_concat_crash" {
+  bucket = "bucket"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = concat(
+      [
+        {
+          Sid       = "DenyInsecureTransport"
+          Effect    = "Deny"
+          Principal = "*"
+          Action    = "s3:*"
+          Resource  = ["arn:aws:s3:::bucket/*"]
+        }
+      ],
+      var.additional_policy_statements
     )
   })
 }
